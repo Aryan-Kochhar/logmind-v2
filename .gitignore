@@ -1,0 +1,10 @@
+.env
+.venv/
+env/
+__pycache__/
+data/raw/
+data/synthetic/
+.pytest_cache/
+.ruff_cache/
+artifacts/
+docs/brief/
