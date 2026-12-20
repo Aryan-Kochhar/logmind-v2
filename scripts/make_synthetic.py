@@ -47,8 +47,10 @@ BACKGROUND_WARNS = {
 
 def db_mem(minute: float) -> float:
     """Return db memory use in percent at a given minute, before noise is added."""
-    # TODO(human)
-    raise NotImplementedError
+    if minute < LEAK_ONSET_MIN:
+        return BASE_DB_MEM
+    t = minute - LEAK_ONSET_MIN
+    return min(97.0,BASE_DB_MEM+0.064*t**2)
 
 
 def iso(ts: datetime) -> str:
