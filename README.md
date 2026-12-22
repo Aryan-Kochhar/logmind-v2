@@ -21,3 +21,13 @@ python scripts/make_synthetic.py
 ```
 
 Writes `data/synthetic/synthetic.log` and `data/synthetic/ground_truth.json`.
+
+## Parse and compute metrics
+
+```powershell
+python -m logmind.agents.parser --dataset synthetic
+python -m logmind.metrics --dataset synthetic
+```
+
+Datasets: `synthetic`, `hdfs_2k`, `hdfs`, `openstack_2k`, `openstack`, `apache_2k`, `apache`.
+Loghub files go in `data/raw/` (not committed). Outputs go to `artifacts/<dataset>/`.
